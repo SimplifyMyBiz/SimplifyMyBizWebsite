@@ -72,6 +72,7 @@ a { color: inherit; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .card { background: var(--card); border: 1px solid transparent; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
 .card p { color: var(--ink-soft); margin: 0; }
+@media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card-wide { grid-column: 1 / -1; display: flex; gap: 20px; align-items: flex-start; }
 .card-wide .card-icon { margin-bottom: 0; }
 .card-link { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--accent); text-decoration: none; }
@@ -138,6 +139,7 @@ a { color: inherit; }
 .facts dt { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
 .facts dd { margin: 2px 0 0; font-weight: 600; }
 .pros, .cons { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.card .pros { margin-top: 4px; color: var(--ink-soft); }
 .pros li, .cons li { display: flex; gap: 10px; }
 .pros .icon { color: var(--accent); width: 20px; height: 20px; margin-top: 2px; }
 .cons { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-soft); }
