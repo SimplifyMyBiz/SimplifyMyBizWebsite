@@ -1,8 +1,13 @@
 {{ define "main" }}
+{{- if .Params.blocks }}
+  {{ partial "blocks.html" . }}
+  {{ .Content }}
+{{- else }}
 <section class="section">
   <div class="wrap prose">
     <h1>{{ .Title }}</h1>
     {{ .Content }}
   </div>
 </section>
+{{- end }}
 {{ end }}

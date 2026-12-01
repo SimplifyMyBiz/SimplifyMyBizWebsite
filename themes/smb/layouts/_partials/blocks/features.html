@@ -1,12 +1,15 @@
-<section class="section" {{ with .id }}id="{{ . }}"{{ end }}>
+<section class="section{{ if .tinted }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
   <div class="wrap">
     <div class="section-head">{{ partial "section-head.html" . }}</div>
     <div class="grid">
       {{ range .items }}
-      <article class="card">
+      <article class="card{{ if .wide }} card-wide{{ end }}">
         <div class="card-icon">{{ partial "icon.html" .icon }}</div>
+        <div>
         <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
+        {{ with .link }}<a class="card-link" href="{{ if hasPrefix .href "#" }}{{ .href }}{{ else }}{{ .href | relURL }}{{ end }}">{{ .label }} →</a>{{ end }}
+        </div>
       </article>
       {{ end }}
     </div>

@@ -6,7 +6,7 @@
       {{ partial "logo.html" . }}
     </a>
     <nav class="nav" aria-label="Main">
-      {{ range site.Menus.main }}<a href="{{ $home }}{{ .URL }}">{{ .Name }}</a>{{ end }}
+      {{ range site.Menus.main }}<a href="{{ if hasPrefix .URL "#" }}{{ $home }}{{ .URL }}{{ else }}{{ .URL | relURL }}{{ end }}">{{ .Name }}</a>{{ end }}
     </nav>
     <a class="btn btn-sm" href="{{ $home }}#contact">Talk to us</a>
   </div>

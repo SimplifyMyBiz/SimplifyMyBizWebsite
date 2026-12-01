@@ -1,0 +1,10 @@
+{{- /* Renders a page's front-matter `blocks` in order. Each `type` maps to _partials/blocks/<type>.html. */ -}}
+{{- $page := . -}}
+{{- range .Params.blocks -}}
+  {{- $tpl := printf "blocks/%s.html" .type -}}
+  {{- if templates.Exists (printf "_partials/%s" $tpl) -}}
+    {{ partial $tpl . }}
+  {{- else -}}
+    {{- warnf "Unknown block type %q on %s" .type $page.RelPermalink -}}
+  {{- end -}}
+{{- end -}}

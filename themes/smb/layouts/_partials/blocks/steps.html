@@ -1,9 +1,9 @@
-<section class="section" {{ with .id }}id="{{ . }}"{{ end }}>
+<section class="section{{ if .tinted }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
   <div class="wrap">
     <div class="section-head">{{ partial "section-head.html" . }}</div>
     <ol class="steps">
       {{ range .items }}
-      <li class="step"><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      <li class="step"><h3>{{ .title }}</h3><p>{{ .text }}</p>{{ with .link }}<a class="card-link" href="{{ if hasPrefix .href "#" }}{{ .href }}{{ else }}{{ .href | relURL }}{{ end }}">{{ .label }} →</a>{{ end }}</li>
       {{ end }}
     </ol>
   </div>

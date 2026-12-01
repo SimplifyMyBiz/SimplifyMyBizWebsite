@@ -1,0 +1,17 @@
+{{- /* Grouped checklists: groups[]{icon, title, items[], link{label,href}}; columns: 2 for a two-column grid */ -}}
+<section class="section{{ if .tinted }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
+  <div class="wrap">
+    <div class="section-head">{{ partial "section-head.html" . }}</div>
+    <div class="grid{{ if eq .columns 2 }} grid-2{{ end }}">
+      {{ range .groups }}
+      <article class="card">
+        <div class="card-icon">{{ partial "icon.html" .icon }}</div>
+        <h3>{{ .title }}</h3>
+        <ul class="pros">{{ range .items }}<li>{{ partial "icon.html" "check" }}<span>{{ . }}</span></li>{{ end }}</ul>
+        {{ with .link }}<a class="card-link" href="{{ if hasPrefix .href "#" }}{{ .href }}{{ else }}{{ .href | relURL }}{{ end }}">{{ .label }} →</a>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+    {{ with .footnote }}<p class="footnote muted">{{ . }}</p>{{ end }}
+  </div>
+</section>
