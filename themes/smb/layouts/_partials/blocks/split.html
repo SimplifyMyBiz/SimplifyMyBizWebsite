@@ -3,6 +3,7 @@
     <div>
       {{ partial "section-head.html" . }}
       {{ with .note }}<p class="note">{{ partial "icon.html" "shield" }}{{ . }}</p>{{ end }}
+      {{ with .image }}<figure class="split-figure"><img class="split-image" src="{{ . | relURL }}" alt="{{ $.imageAlt }}"{{ with $.imageWidth }} width="{{ . }}"{{ end }}{{ with $.imageHeight }} height="{{ . }}"{{ end }} loading="lazy">{{ with $.imageCredit }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
     </div>
     <ul class="checklist">
       {{ range .items }}<li>{{ partial "icon.html" "check" }}<span>{{ . }}</span></li>{{ end }}

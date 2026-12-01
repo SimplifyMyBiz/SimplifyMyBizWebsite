@@ -1,4 +1,4 @@
-<section class="section tinted" {{ with .id }}id="{{ . }}"{{ end }}>
+<section class="section{{ if ne .tinted false }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
   <div class="wrap narrow">
     <div class="section-head">{{ partial "section-head.html" . }}</div>
     <div class="faq">

@@ -38,6 +38,11 @@ blocks:
       - icon: person
         title: "A real person to call"
         text: "New hire? Lost phone? Someone leaving? One message to us and it's handled. No ticket queues, just a team that knows your business."
+      - icon: laptop
+        title: "Advice on the right devices"
+        text: "We tell you exactly which laptops, phones and security keys keep your business safe, and which ones to avoid."
+        link: { label: "See our device guide", href: "/devices/" }
+        wide: true
 
   - type: split
     id: websites

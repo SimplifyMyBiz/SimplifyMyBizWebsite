@@ -1,0 +1,30 @@
+{{- /* Side-by-side options.
+     items[]{icon, title, badge, tagline, facts[]{label,value} (or bestFor/price), pros[], cons[], verdict}
+     verdict: "no" styles the card as a rejected option (red badge, ✕ markers). */ -}}
+<section class="section{{ if .tinted }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
+  <div class="wrap">
+    <div class="section-head">{{ partial "section-head.html" . }}</div>
+    <div class="compare">
+      {{ range .items }}
+      {{- $no := eq .verdict "no" }}
+      {{- $facts := .facts }}
+      {{- if not $facts }}{{ $facts = slice }}
+        {{- with .bestFor }}{{ $facts = $facts | append (dict "label" "Best for" "value" .) }}{{ end }}
+        {{- with .price }}{{ $facts = $facts | append (dict "label" "Price" "value" .) }}{{ end }}
+      {{- end }}
+      <article class="card option{{ if $no }} option-no{{ end }}">
+        <div class="option-top">
+          <div class="card-icon">{{ partial "icon.html" .icon }}</div>
+          {{ with .badge }}<span class="badge">{{ . }}</span>{{ end }}
+        </div>
+        <h3>{{ .title }}</h3>
+        {{ with .tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+        {{ with $facts }}<dl class="facts">{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>{{ end }}
+        {{ with .pros }}<ul class="pros">{{ range . }}<li>{{ partial "icon.html" "check" }}<span>{{ . }}</span></li>{{ end }}</ul>{{ end }}
+        {{ with .cons }}<ul class="cons">{{ range . }}<li>{{ partial "icon.html" (cond $no "x" "minus") }}<span>{{ . }}</span></li>{{ end }}</ul>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+    {{ with .footnote }}<p class="footnote muted">{{ . }}</p>{{ end }}
+  </div>
+</section>

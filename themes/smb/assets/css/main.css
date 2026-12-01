@@ -72,6 +72,10 @@ a { color: inherit; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
 .card { background: var(--card); border: 1px solid transparent; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
 .card p { color: var(--ink-soft); margin: 0; }
+.card-wide { grid-column: 1 / -1; display: flex; gap: 20px; align-items: flex-start; }
+.card-wide .card-icon { margin-bottom: 0; }
+.card-link { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--accent); text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
 .card-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-sm); margin-bottom: 18px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: color-mix(in srgb, var(--accent) 75%, var(--ink)); }
 
 /* Split */
@@ -84,6 +88,9 @@ a { color: inherit; }
 .checklist .icon { color: var(--accent); }
 .note { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; font-size: .95rem; }
 .note .icon { width: 20px; height: 20px; color: color-mix(in srgb, var(--accent) 75%, var(--ink)); }
+.split-figure { margin: 24px 0 0; max-width: 420px; }
+.split-image { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.split-figure figcaption { margin-top: 6px; font-size: .8rem; color: var(--ink-soft); }
 
 /* Steps */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; counter-reset: step; }
@@ -118,6 +125,31 @@ a { color: inherit; }
 .foot-links a { text-decoration: none; color: var(--ink-soft); }
 .fine { font-size: .85rem; margin-top: 32px; }
 @media (max-width: 600px) { .foot-links { text-align: left; } }
+
+/* Compare (side-by-side options) */
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; }
+.option { display: flex; flex-direction: column; }
+.option-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.badge { padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: color-mix(in srgb, var(--accent) 75%, var(--ink)); font-weight: 700; font-size: .8rem; white-space: nowrap; }
+.option h3 { font-size: 1.45rem; margin-bottom: .15em; }
+.tagline { color: var(--ink-soft); font-weight: 600; margin: 0 0 18px; }
+.facts { margin: 0 0 18px; display: grid; gap: 10px; }
+.facts div { background: var(--bg-tint); border-radius: var(--radius-sm); padding: 10px 14px; }
+.facts dt { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.facts dd { margin: 2px 0 0; font-weight: 600; }
+.pros, .cons { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pros li, .cons li { display: flex; gap: 10px; }
+.pros .icon { color: var(--accent); width: 20px; height: 20px; margin-top: 2px; }
+.cons { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-soft); }
+.cons .icon { color: var(--ink-soft); width: 20px; height: 20px; margin-top: 2px; }
+.footnote { margin: 24px 0 0; font-size: .95rem; }
+/* A rejected option: red badge and ✕ markers, no divider when there are no pros. */
+.option-no { --no: #c0262d; }
+.option-no .badge { background: color-mix(in srgb, var(--no) 12%, transparent); color: var(--no); }
+.option-no .card-icon { background: color-mix(in srgb, var(--no) 10%, transparent); color: var(--no); }
+.option-no .cons { color: var(--ink); }
+.option-no .cons .icon { color: var(--no); }
+.option-no .facts + .cons, .option-no .tagline + .cons { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Simple pages */
 .prose { max-width: 720px; }

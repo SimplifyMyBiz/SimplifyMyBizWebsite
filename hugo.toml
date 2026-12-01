@@ -28,6 +28,10 @@ disableKinds = ["taxonomy", "term", "rss"]
     url = "#how"
     weight = 20
   [[menus.main]]
+    name = "Devices"
+    url = "/devices/"
+    weight = 25
+  [[menus.main]]
     name = "FAQ"
     url = "#faq"
     weight = 30

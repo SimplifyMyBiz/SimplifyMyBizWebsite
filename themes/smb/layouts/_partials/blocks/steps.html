@@ -1,4 +1,4 @@
-<section class="section" {{ with .id }}id="{{ . }}"{{ end }}>
+<section class="section{{ if .tinted }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
   <div class="wrap">
     <div class="section-head">{{ partial "section-head.html" . }}</div>
     <ol class="steps">
