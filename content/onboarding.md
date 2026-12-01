@@ -8,6 +8,7 @@ blocks:
     heading: "Getting started is easy. We made it that way."
     text: "We designed our setup to be quick and painless, because we do all the work. You don't need to learn anything new or touch a single setting. We handle every piece and let you know when it's done."
     cta: { label: "See what we handle", href: "#setup" }
+    secondary: { label: "Talk to us", href: "#contact" }
     points:
       - "Your domain"
       - "Your website"
@@ -50,6 +51,7 @@ blocks:
     eyebrow: "After setup"
     heading: "Then we manage it."
     text: "From then on, we're your IT department. Updates, new hires, questions, problems: just message us."
+    more: { label: "Questions? Read our FAQ", href: "/#faq" }
     items:
       - "New hire? We set up their accounts"
       - "Someone leaving? We lock them out the same day"

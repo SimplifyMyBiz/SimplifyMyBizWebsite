@@ -72,6 +72,7 @@ blocks:
     id: how
     eyebrow: "How it works"
     heading: "Three steps to never thinking about tech again."
+    more: { label: "Questions? Read our FAQ", href: "#faq" }
     items:
       - title: "Talk"
         text: "Email us about how your business works today — your team, your tools and what's slowing you down."

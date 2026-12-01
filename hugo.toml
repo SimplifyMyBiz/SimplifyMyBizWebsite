@@ -22,18 +22,26 @@ disableKinds = ["taxonomy", "term", "rss"]
   [[menus.main]]
     name = "Services"
     url = "#services"
-    weight = 10
-  [[menus.main]]
-    name = "How it works"
-    url = "#how"
-    weight = 20
+    weight = 5
   [[menus.main]]
     name = "Devices"
     url = "/devices/"
-    weight = 25
+    weight = 20
   [[menus.main]]
-    name = "FAQ"
+    name = "Switching is easy"
+    url = "/onboarding/"
+    weight = 30
+  [[menus.footer]]
+    name = "Questions & answers"
     url = "#faq"
+    weight = 10
+  [[menus.footer]]
+    name = "Device guide"
+    url = "/devices/"
+    weight = 20
+  [[menus.footer]]
+    name = "Switching is easy"
+    url = "/onboarding/"
     weight = 30
 
 [minify]
