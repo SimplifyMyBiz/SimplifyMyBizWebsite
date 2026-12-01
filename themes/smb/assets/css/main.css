@@ -37,9 +37,11 @@ a { color: inherit; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
 .logo-mark { width: 30px; height: 30px; flex: none; }
 .nav { display: flex; gap: 24px; margin-left: auto; }
-.nav a { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: .95rem; }
+.nav a { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: .95rem; white-space: nowrap; }
+.bar .btn { white-space: nowrap; }
+@media (max-width: 1060px) { .nav { gap: 18px; } .nav a { font-size: .9rem; } }
 .nav a:hover { color: var(--ink); }
-@media (max-width: 720px) { .nav { display: none; } .bar .btn { margin-left: auto; } }
+@media (max-width: 760px) { .nav { display: none; } }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; padding: .85em 1.4em; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font: inherit; font-weight: 700; transition: transform .15s, filter .15s; }

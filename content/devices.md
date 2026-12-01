@@ -9,6 +9,7 @@ blocks:
     heading: "The right devices make security automatic."
     text: "Your email and documents are only as safe as the devices that open them. Here's what we recommend for your team, why, and what we never recommend."
     cta: { label: "Ask us about your team", href: "#contact" }
+    secondary: { label: "Device FAQ", href: "#device-faq" }
     points:
       - "Chromebook or MacBook"
       - "iPhone"

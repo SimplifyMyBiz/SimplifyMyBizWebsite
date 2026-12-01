@@ -5,6 +5,8 @@
       <p class="muted">{{ site.Params.tagline }}</p>
     </div>
     <div class="foot-links">
+      {{- $home := cond .IsHome "" site.Home.RelPermalink }}
+      {{ range site.Menus.footer }}<a href="{{ if hasPrefix .URL "#" }}{{ $home }}{{ .URL }}{{ else }}{{ .URL | relURL }}{{ end }}">{{ .Name }}</a>{{ end }}
       {{ with site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
       {{ with site.Params.phone }}<a href="tel:{{ replaceRE `[^0-9+]` "" . }}">{{ . }}</a>{{ end }}
     </div>

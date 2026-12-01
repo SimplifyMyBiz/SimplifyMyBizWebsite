@@ -1,3 +1,4 @@
 {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
 {{ with .heading }}<h2>{{ . }}</h2>{{ end }}
 {{ with .text }}<p class="lead">{{ . }}</p>{{ end }}
+{{ with .more }}<a class="card-link" href="{{ if hasPrefix .href "#" }}{{ .href }}{{ else }}{{ .href | relURL }}{{ end }}">{{ .label }} →</a>{{ end }}
