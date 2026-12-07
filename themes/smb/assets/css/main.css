@@ -144,6 +144,8 @@ a { color: inherit; }
 .card .pros { margin-top: 4px; color: var(--ink-soft); }
 .pros li, .cons li { display: flex; gap: 10px; }
 .pros .icon { color: var(--accent); width: 20px; height: 20px; margin-top: 2px; }
+.numbered { gap: 12px; }
+.numbered .num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: .85rem; }
 .cons { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-soft); }
 .cons .icon { color: var(--ink-soft); width: 20px; height: 20px; margin-top: 2px; }
 .footnote { margin: 24px 0 0; font-size: .95rem; }

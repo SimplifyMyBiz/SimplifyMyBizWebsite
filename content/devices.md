@@ -156,6 +156,39 @@ blocks:
       - "No battery, nothing to charge"
       - "Lose one? Your spare gets you in while we set up a new one"
 
+  - type: checklist
+    id: setup
+    tinted: true
+    numbered: true
+    eyebrow: "Setting up"
+    heading: "New device? You're ready to work in minutes."
+    text: "We add your YubiKey to your account when we set you up. After that, every new device just asks you to sign in and touch your key."
+    groups:
+      - icon: phone
+        title: "iPhone: install your work apps"
+        items:
+          - "Open the App Store and install Gmail, Google Calendar and Google Drive"
+          - "Open Gmail, tap Sign in and choose Google"
+          - "Type your work email and password"
+          - "Plug your YubiKey into the iPhone's USB-C port and touch it"
+          - "Open Calendar and Drive, tap your account, and you're in"
+      - icon: laptop
+        title: "MacBook: sign in to Chrome"
+        items:
+          - "Download Chrome from google.com/chrome and drag it into Applications"
+          - "Open Chrome, click the profile icon at the top right and sign in with your work email"
+          - "Type your password, then touch your YubiKey"
+          - "When Chrome says your organization manages this profile, click Continue. That's us keeping it safe"
+          - "Do all your work in this Chrome profile: Gmail, Calendar, Drive and Docs"
+      - icon: laptop
+        title: "Chromebook: honestly, that's it"
+        items:
+          - "Turn it on and connect to Wi-Fi"
+          - "Sign in with your work email and password"
+          - "Touch your YubiKey"
+          - "There is no step 4. Your email, documents and Chrome are already waiting for you"
+    footnote: "Stuck on a step? Email us and we'll walk through it with you."
+
   - type: faq
     id: device-faq
     tinted: false
