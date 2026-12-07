@@ -1,4 +1,5 @@
-{{- /* Grouped checklists: groups[]{icon, title, items[], link{label,href}}; columns: 2 for a two-column grid */ -}}
+{{- /* Grouped checklists: groups[]{icon, title, items[], link{label,href}}; columns: 2 for a two-column grid; numbered: true for numbered steps */ -}}
+{{- $numbered := .numbered -}}
 <section class="section{{ if .tinted }} tinted{{ end }}" {{ with .id }}id="{{ . }}"{{ end }}>
   <div class="wrap">
     <div class="section-head">{{ partial "section-head.html" . }}</div>
@@ -7,7 +8,11 @@
       <article class="card">
         <div class="card-icon">{{ partial "icon.html" .icon }}</div>
         <h3>{{ .title }}</h3>
+        {{ if $numbered -}}
+        <ol class="pros numbered">{{ range $i, $item := .items }}<li><span class="num">{{ add $i 1 }}</span><span>{{ $item }}</span></li>{{ end }}</ol>
+        {{- else -}}
         <ul class="pros">{{ range .items }}<li>{{ partial "icon.html" "check" }}<span>{{ . }}</span></li>{{ end }}</ul>
+        {{- end }}
         {{ with .link }}<a class="card-link" href="{{ if hasPrefix .href "#" }}{{ .href }}{{ else }}{{ .href | relURL }}{{ end }}">{{ .label }} →</a>{{ end }}
       </article>
       {{ end }}
